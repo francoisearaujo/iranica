@@ -200,9 +200,23 @@ function showSceneLines(lines,local,hold){
 
 function startMusic2(globalTime){
   music2StartGlobal=globalTime;
+  music2.pause();
   music2.currentTime=0;
+  music2.muted=false;
   music2.volume=.54;
-  music2.play().catch(()=>{});
+
+  const tryPlayMusic2=()=>{
+    music2.play().catch(()=>{
+      setTimeout(()=>music2.play().catch(()=>{}),250);
+    });
+  };
+
+  if(music2.readyState>=2){
+    tryPlayMusic2();
+  }else{
+    music2.addEventListener("canplay",tryPlayMusic2,{once:true});
+    music2.load();
+  }
 }
 
 function fade(audio,a,b,p){
@@ -291,15 +305,29 @@ function timeline(t){
   const m2=t-music2StartGlobal;
 
   // Phoenix remains present until the first call; subtle camera approach only.
-  if(m2<PHOENIX_HOLD_M2){
-    const p=cinemaEase(m2/PHOENIX_HOLD_M2);
-    drawCamera({
-      x:points.phoenix.x,
-      y:points.phoenix.y,
-      z:mix(points.phoenix.z,1.96,p)
-    });
-    return;
+ if(m2<FLOW_START_M2+flowDuration){
+  if(mode!=="flow"){
+    mode="flow";
+    flowVideo.classList.add("visible");
+    flowVideo.muted=true;
+    flowVideo.pause();
+    flowVideo.currentTime=0;
+
+    const tryPlayFlow=()=>{
+      flowVideo.play().catch(()=>{
+        setTimeout(()=>flowVideo.play().catch(()=>{}),250);
+      });
+    };
+
+    if(flowVideo.readyState>=2){
+      tryPlayFlow();
+    }else{
+      flowVideo.addEventListener("canplay",tryPlayFlow,{once:true});
+      flowVideo.load();
+    }
   }
+  return;
+}
 
   // Flow begins automatically before the first musical call.
   if(m2<FLOW_START_M2+flowDuration){
@@ -384,17 +412,42 @@ function startFilm(){
   }
   if(started)return;
 
-  started=true;
-  paused=false;
-  startButton.classList.add("hidden");
-  startPerf=performance.now();
+ started=true;
+paused=false;
+startButton.classList.add("hidden");
+startPerf=performance.now();
 
-  music1.currentTime=0;
-  music1.volume=.48;
-  music1.play().catch(()=>{});
+// Prépare Flow et la deuxième musique dès le clic initial.
+flowVideo.muted=true;
+flowVideo.load();
+flowVideo.play()
+  .then(()=>{
+    flowVideo.pause();
+    flowVideo.currentTime=0;
+  })
+  .catch(()=>{});
 
-  timeline(0);
-  frame();
+music2.muted=true;
+music2.volume=0;
+music2.load();
+music2.play()
+  .then(()=>{
+    music2.pause();
+    music2.currentTime=0;
+    music2.muted=false;
+    music2.volume=.54;
+  })
+  .catch(()=>{
+    music2.muted=false;
+    music2.volume=.54;
+  });
+
+music1.currentTime=0;
+music1.volume=.48;
+music1.play().catch(()=>{});
+
+timeline(0);
+frame();
 }
 
 function pauseFilm(){
