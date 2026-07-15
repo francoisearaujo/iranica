@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Iranica — Lecture filmée</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="film">
+  <canvas id="paintingCanvas" aria-label="Iranica, œuvre de Vanecha"></canvas>
+
+  <div id="titleCard" class="title-card">
+    <h1>IRANICA</h1>
+    <p>Lecture filmée d’une œuvre de Vanecha</p>
+  </div>
+
+  <div id="readingShade" class="reading-shade"></div>
+  <div id="caption" class="caption" aria-live="polite"></div>
+
+  <video id="flowVideo" muted playsinline preload="auto">
+    <source src="assets/flow_final.mp4" type="video/mp4">
+  </video>
+
+  <div id="quoteCard" class="quote-card">
+    <blockquote>
+      <span>Et par le pouvoir d’un mot</span>
+      <span>Je recommence ma vie</span>
+      <span>Je suis né pour te connaître</span>
+      <span>Pour te nommer</span>
+      <span class="liberte">LIBERTÉ</span>
+    </blockquote>
+    <p>Paul Éluard — <em>Liberté</em></p>
+  </div>
+
+  <div id="credits" class="credits">
+    <h2>IRANICA</h2>
+    <p>Œuvre de Vanecha</p>
+    <p>Lecture filmée : Françoise Araujo</p>
+    <small>
+      Musique : Gabriel Fauré, <em>Pavane, op. 50</em> — enregistrement sous licence Pixabay.<br>
+      Musique finale : piste sous licence Pixabay, montée pour la durée du film.
+    </small>
+  </div>
+
+  <button id="startButton">Entrer dans l’œuvre</button>
+
+  <div class="controls">
+    <button id="pauseButton" title="Lecture / pause">❚❚</button>
+    <button id="restartButton" title="Recommencer">↺</button>
+    <span id="clock">0:00</span>
+  </div>
+
+  <audio id="music1" preload="auto" src="assets/pavane.mp3"></audio>
+  <audio id="music2" preload="auto" src="assets/musique_phenix_montagee.mp3"></audio>
+
+  <script src="script.js"></script>
+</main>
+</body>
+</html>
